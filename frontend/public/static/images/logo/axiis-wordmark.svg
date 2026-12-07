@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1600"
+   height="560"
+   viewBox="0 0 1600 560"
+   version="1.1"
+   id="svg15"
+   sodipodi:docname="axiis-wordmark.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview15"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.61194528"
+     inkscape:cx="1018.0649"
+     inkscape:cy="126.64531"
+     inkscape:window-width="1920"
+     inkscape:window-height="1166"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g15" />
+  <defs
+     id="defs5">
+    <linearGradient
+       id="linearGradient20"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#ff2c2c;stop-opacity:1;"
+         offset="0"
+         id="stop21" />
+      <stop
+         style="stop-color:#1b23e3;stop-opacity:0;"
+         offset="1"
+         id="stop22" />
+    </linearGradient>
+    <linearGradient
+       id="ashBlue"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#A9C5E4"
+         id="stop1" />
+      <stop
+         offset="0.52"
+         stop-color="#568BBF"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#2E6FA8"
+         id="stop3" />
+    </linearGradient>
+    <linearGradient
+       id="crimson"
+       x1="233.26257"
+       y1="82.825117"
+       x2="239.58884"
+       y2="89.686394"
+       gradientTransform="matrix(0.9860133,0,0,1.0141851,216.70588,-3.4126928)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#E74C6B"
+         id="stop4" />
+      <stop
+         offset="1"
+         stop-color="#B92749"
+         id="stop5" />
+    </linearGradient>
+    <linearGradient
+       id="blue"
+       x1="342.98565"
+       y1="58.218179"
+       x2="558.69147"
+       y2="273.924"
+       gradientTransform="matrix(1.312052,0,0,2.5491581,-162.85053,-147.47174)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#B5D0EB"
+         id="stop3-3"
+         style="stop-color:#ff5774;stop-opacity:1;" />
+      <stop
+         offset="1"
+         stop-color="#3C8DDE"
+         id="stop4-6"
+         style="stop-color:#1b6cff;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="bg"
+       x1="12"
+       y1="12"
+       x2="500"
+       y2="500"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(1033.4958,-261.7563)">
+      <stop
+         offset="0"
+         stop-color="#14253A"
+         id="stop1-7"
+         style="stop-color:#20222e;stop-opacity:1;" />
+      <stop
+         offset="1"
+         stop-color="#081421"
+         id="stop2-5" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20"
+       id="radialGradient22"
+       cx="302.64413"
+       cy="39.568642"
+       fx="302.64413"
+       fy="39.568642"
+       r="299.41107"
+       gradientTransform="matrix(1.3618554,0,0,0.36227642,-18.859481,23.135853)"
+       gradientUnits="userSpaceOnUse"
+       spreadMethod="reflect" />
+  </defs>
+  <!-- Emblem: precision A with axis/crosshair and orbit -->
+  <!-- Wordmark -->
+  <g
+     transform="matrix(1.177018,0,0,1.398819,596.74327,230.056)"
+     id="g15">
+    <text
+       x="-20.284388"
+       y="141.31047"
+       font-family="Arial, Helvetica, sans-serif"
+       font-size="301.65px"
+       font-weight="700"
+       letter-spacing="8"
+       fill="#172b43"
+       id="text12"
+       transform="scale(1.1177201,0.89467835)"
+       style="stroke:url(#radialGradient22);stroke-width:6.36395;stroke-dasharray:none">XIIS</text>
+    <!-- crisp blue/crimson slash accent across the X -->
+    <path
+       d="m 8,222 h 132 m 15,0 h 63 m 15,0 h 97"
+       stroke="#9bafc4"
+       stroke-width="3"
+       id="path14" />
+    <path
+       d="m 155,222 h 63"
+       stroke="#3c8dde"
+       stroke-width="4"
+       id="path15" />
+    <text
+       x="-18.680128"
+       y="160.17531"
+       font-family="Arial, Helvetica, sans-serif"
+       font-size="32.4498px"
+       font-weight="400"
+       letter-spacing="3.2"
+       fill="#50647b"
+       id="text13"
+       transform="scale(0.78684085,1.270905)"
+       style="stroke-width:1.20184">ASSET EXCELLENCE, INSPECTION &amp; INTEGRATED SYSTEM</text>
+  </g>
+  <path
+     d="M 4.1472153,550.80382 287.16444,0.93560161 570.1817,550.80382 H 448.88858 L 287.16444,238.76786 125.44031,550.80382 Z"
+     fill="#F4F7FB"
+     id="path4"
+     style="fill:#ff2c6d;fill-opacity:1;stroke:#000000;stroke-width:1.82884;stroke-opacity:1" />
+  <path
+     d="M 287.16444,0.93560161 570.1817,550.80382 H 448.88858 L 287.16444,238.76786 Z"
+     fill="url(#blue)"
+     id="path5-3"
+     style="fill:url(#blue);stroke:#000000;stroke-width:1.82884;stroke-opacity:1" />
+  <path
+     style="fill:#ff2c6d;fill-opacity:1;stroke:#000000;stroke-width:1.82884;stroke-dasharray:none;stroke-opacity:1"
+     d="M 10.174954,550.60598 C 102.22816,552.43239 241.90155,591.42752 319.38782,357.95485"
+     id="path9-6"
+     sodipodi:nodetypes="cc" />
+  <path
+     style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:6.58379;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+     d="m 333.20297,411.94843 v 148.08966 -76.58061 h -69.3473 139.63192"
+     id="path11-5" />
+  <ellipse
+     style="fill:#ff2c6d;fill-opacity:1;stroke:#ffffff;stroke-width:5.2123;stroke-dasharray:none;stroke-opacity:1"
+     id="path10-6"
+     cx="330.6907"
+     cy="490.14413"
+     rx="22.495564"
+     ry="23.153122" />
+</svg>

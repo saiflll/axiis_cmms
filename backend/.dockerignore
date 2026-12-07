@@ -1,0 +1,7 @@
+bin/
+storage/
+*.exe
+*.test
+.env
+*.log
+.git/

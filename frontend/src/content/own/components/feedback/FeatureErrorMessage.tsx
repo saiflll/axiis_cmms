@@ -1,0 +1,22 @@
+import { Card, Stack, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+
+export default function FeatureErrorMessage({ message }: { message: string }) {
+  const { t }: { t: any } = useTranslation();
+  return (
+    <Card
+      sx={{
+        height: 500,
+        p: 4,
+        m: 4,
+        justifyContent: 'center',
+        display: 'flex',
+        alignItems: 'center'
+      }}
+    >
+      <Stack spacing={4}>
+        <Typography variant="h4">{t(message)}</Typography>
+      </Stack>
+    </Card>
+  );
+}

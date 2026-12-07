@@ -1,0 +1,192 @@
+# =============================================================================
+# AXIIS CMMS — Docker Compose (3 service: db / backend / frontend)
+#
+# Perintah utama:
+#   docker compose up --build          → build semua, jalankan foreground
+#   docker compose up -d --build       → build semua, background
+#   docker compose up -d --build db    → (re)build + restart db saja
+#   docker compose up -d --build backend   → (re)build + restart backend saja
+#   docker compose up -d --build frontend  → (re)build + restart frontend saja
+#   docker compose restart backend     → restart tanpa rebuild (reload binary lama)
+#   docker compose logs -f backend     → tail log backend
+#   docker compose down                → stop semua, volume data TETAP ada
+#   docker compose down -v             → stop + hapus volume DB (reset total)
+#
+# URL setelah jalan:
+#   http://localhost:3000      → aplikasi AXIIS (frontend)
+#   http://localhost:8080      → API backend langsung (Postman, curl)
+#
+# Credential default:
+#   admin@axiis.id / admin123
+#
+# Override via .env di root (buat file .env, copy dari contoh di bawah):
+#   POSTGRES_PASSWORD=postgres
+#   JWT_SECRET=ganti-di-production
+#   AXIIS_PORT=3000
+#   AXIIS_API_PORT=8080
+# =============================================================================
+
+services:
+
+  # ============================================================================
+  # DB — PostgreSQL 17
+  # Restart kapan saja tanpa efek ke FE/BE (mereka reconnect otomatis).
+  # Data persisten di volume axiis_pgdata.
+  # Init DB (schema + seed + migration) hanya jalan SEKALI saat volume kosong.
+  # ============================================================================
+  db:
+    image: postgres:17-alpine
+    container_name: axiis_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB:       axiis
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+
+    volumes:
+      - axiis_pgdata:/var/lib/postgresql/data
+
+      # ── Init DB ─────────────────────────────────────────────────────────────
+      # postgres image menjalankan file di /docker-entrypoint-initdb.d/ satu
+      # kali saat volume pertama dibuat, berurutan alphabetical.
+      # File .sql di-run langsung via psql; .sh dieksekusi (butuh exec bit).
+      # Karena bind-mount di Windows tidak preserve exec bit, kita mount semua
+      # sebagai .sql dengan nama bernomor urut.
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./backend/migrations/001_axiis_public_request.sql:/docker-entrypoint-initdb.d/03_m001.sql:ro
+      - ./backend/migrations/002_maintenance_daily.sql:/docker-entrypoint-initdb.d/04_m002.sql:ro
+      - ./backend/migrations/003_shift_configuration.sql:/docker-entrypoint-initdb.d/05_m003.sql:ro
+      - ./backend/migrations/004_custom_field_ext.sql:/docker-entrypoint-initdb.d/06_m004.sql:ro
+      - ./backend/migrations/005_wo_unified_flow.sql:/docker-entrypoint-initdb.d/07_m005.sql:ro
+      - ./backend/migrations/006_default_config.sql:/docker-entrypoint-initdb.d/08_m006a.sql:ro
+      - ./backend/migrations/006_pm_scheduler_fix.sql:/docker-entrypoint-initdb.d/09_m006b.sql:ro
+      - ./backend/migrations/007_public_request_urgency.sql:/docker-entrypoint-initdb.d/10_m007.sql:ro
+      - ./backend/migrations/008_meter_trigger_state.sql:/docker-entrypoint-initdb.d/11_m008.sql:ro
+      - ./backend/migrations/009_work_order_meter.sql:/docker-entrypoint-initdb.d/12_m009.sql:ro
+      - ./backend/migrations/010_sparepart_destination_wo.sql:/docker-entrypoint-initdb.d/13_m010.sql:ro
+      - ./backend/migrations/011_wo_transition_complete.sql:/docker-entrypoint-initdb.d/14_m011.sql:ro
+      - ./backend/migrations/012_sparepart_picker_part_asset.sql:/docker-entrypoint-initdb.d/15_m012.sql:ro
+      - ./backend/migrations/013_vendor_asset.sql:/docker-entrypoint-initdb.d/16_m013.sql:ro
+      - ./backend/migrations/014_daily_report_isi.sql:/docker-entrypoint-initdb.d/17_m014.sql:ro
+      - ./backend/migrations/015_schema_fixes.sql:/docker-entrypoint-initdb.d/18_m015.sql:ro
+      - ./backend/migrations/016_schema_fixes_2.sql:/docker-entrypoint-initdb.d/19_m016.sql:ro
+      - ./backend/migrations/017_text_descriptions.sql:/docker-entrypoint-initdb.d/20_m017.sql:ro
+      - ./backend/migrations/018_public_request_parts.sql:/docker-entrypoint-initdb.d/21_m018.sql:ro
+      - ./backend/migrations/019_public_request_completion_photos.sql:/docker-entrypoint-initdb.d/22_m019.sql:ro
+      - ./backend/migrations/020_todo_date_range.sql:/docker-entrypoint-initdb.d/23_m020.sql:ro
+      - ./backend/migrations/021_cmms_pillars.sql:/docker-entrypoint-initdb.d/24_m021.sql:ro
+      - ./backend/migrations/022_todo_category.sql:/docker-entrypoint-initdb.d/25_m022.sql:ro
+      - ./backend/migrations/023_pm_due_date.sql:/docker-entrypoint-initdb.d/26_m023.sql:ro
+      - ./backend/migrations/024_asset_type.sql:/docker-entrypoint-initdb.d/27_m024.sql:ro
+      - ./backend/migrations/025_purchase_request.sql:/docker-entrypoint-initdb.d/28_m025.sql:ro
+      - ./backend/migrations/026_public_work_order_document.sql:/docker-entrypoint-initdb.d/29_m026.sql:ro
+      - ./backend/migrations/027_public_request_preventive.sql:/docker-entrypoint-initdb.d/30_m027.sql:ro
+      - ./backend/migrations/028_public_request_signed_doc.sql:/docker-entrypoint-initdb.d/31_m028.sql:ro
+      - ./seed_inventory.sql:/docker-entrypoint-initdb.d/32_seed_inventory.sql:ro
+
+    ports:
+      # Expose ke host untuk koneksi langsung (psql, DBeaver, dll)
+      # Port 5433 dipakai agar tidak bentrok dengan PostgreSQL lokal di 5432
+      - "${DB_HOST_PORT:-5433}:5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d axiis"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+    networks:
+      - axiis_net
+
+  # ============================================================================
+  # BACKEND — Go / Fiber
+  # Rebuild:  docker compose up -d --build backend
+  # Restart:  docker compose restart backend
+  # Log:      docker compose logs -f backend
+  # ============================================================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: axiis_backend
+    restart: unless-stopped
+
+    environment:
+      PORT:                      8080
+      DB_HOST:                   db
+      DB_PORT:                   5432
+      DB_USER:                   postgres
+      DB_PASSWORD:               ${POSTGRES_PASSWORD:-postgres}
+      DB_NAME:                   axiis
+      DB_SSLMODE:                disable
+      JWT_SECRET_KEY:            ${JWT_SECRET:-axiis-jwt-secret-ganti-di-production}
+      JWT_EXPIRE_LENGTH:         1800000
+      JWT_REFRESH_EXPIRE_LENGTH: 604800000
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      # Debug langsung ke backend (Postman, curl)
+      - "${AXIIS_API_PORT:-8080}:8080"
+
+    volumes:
+      # File upload (foto WO, attachment) persisten
+      - axiis_storage:/app/storage
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+    networks:
+      - axiis_net
+
+  # ============================================================================
+  # FRONTEND — React (nginx)
+  # Rebuild:  docker compose up -d --build frontend
+  # Restart:  docker compose restart frontend
+  # Log:      docker compose logs -f frontend
+  #
+  # nginx memproxy semua path API ke backend:8080 dalam Docker network,
+  # sehingga browser hanya butuh akses ke port 3000 (tidak perlu tahu port 8080).
+  # API_URL="/" → fetch ke origin yang sama → nginx proxy → backend.
+  # ============================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: axiis_frontend
+    restart: unless-stopped
+
+    environment:
+      # Path relatif "/" → nginx forward ke backend:8080 dalam network internal.
+      # Tidak perlu ubah ini kecuali deploy ke subdomain terpisah.
+      API_URL: "/"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    ports:
+      - "${AXIIS_PORT:-3000}:80"
+
+    networks:
+      - axiis_net
+
+# ==============================================================================
+volumes:
+  axiis_pgdata:
+    name: axiis_pgdata
+  axiis_storage:
+    name: axiis_storage
+
+networks:
+  axiis_net:
+    name: axiis_net

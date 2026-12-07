@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRM/ENG/005 - Request Corrective Maintenance</title>
+<style>
+:root{--bar:#d9d9d9;--lbl:#ececec;--ink:#000}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:13px;color:var(--ink)}
+.page{width:796px;margin:20px auto 30px;background:#fff;padding:0}
+.f{border-top:1px solid #000;border-left:1px solid #000}
+.r{display:grid}
+.c{border-right:1px solid #000;border-bottom:1px solid #000;min-width:0;min-height:22px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;position:relative}
+.l{background:var(--lbl)}
+.bar{background:var(--bar);font-weight:700}
+.b{font-weight:700}
+.ul{text-decoration:underline}
+.top{align-items:flex-start;justify-content:flex-start;text-align:left;padding:1px 3px;flex-direction:column}
+.top .ul{flex:none}
+input,textarea{font:inherit;border:0;background:transparent;width:100%;padding:0 4px;outline:0;color:#0a2a6b}
+input{height:100%;min-height:20px}
+textarea{flex:1;resize:none;padding:2px 3px;width:100%}
+.c:focus-within{background:#fffbe0}
+.logo{flex-direction:column;color:#7a1f24;font-family:Georgia,"Times New Roman",serif;line-height:.95}
+.logo .box{border:1px solid #7a1f24;padding:4px 8px;letter-spacing:1px;font-size:15px;text-align:center;position:relative}
+.logo .pt{position:absolute;left:3px;top:-1px;font:700 6px Arial}
+.logo b{font-weight:400;font-size:19px;display:block}
+.logo .s{font-size:14px;display:block;margin-top:1px}
+.note{font-style:italic;font-weight:700;background:var(--bar)}
+.sig{align-items:stretch}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}
+ .page{margin:0;width:100%}
+ .c:focus-within{background:transparent}
+ .bar,.l,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page" id="sheet">
+<div class="f">
+
+ <!-- HEADER -->
+ <div class="r" style="grid-template-columns:116px 361px 159px 159px;grid-template-rows:repeat(4,22px)">
+  <div class="c logo" style="grid-row:1/5"><div class="box"><span class="pt">PT</span><b>PESTA</b><b>PORA</b><b>ABADI</b></div></div>
+  <div class="c" style="grid-row:1/5;flex-direction:column;justify-content:space-between;padding:6px 0 14px"><span style="font-size:14px;margin-top:6px">FORMULIR</span><span class="b" style="font-size:14px">REQUEST CORRECTIVE MAINTENANCE</span></div>
+  <div class="c l" style="background:#fff">DEPARTEMEN</div><div class="c">ENGINEERING</div>
+  <div class="c">NOMOR DOKUMEN</div><div class="c">FRM/ENG/005</div>
+  <div class="c">TANGGAL BERLAKU</div><div class="c">18 November 2027</div>
+  <div class="c">AREA PENERAPAN</div><div class="c">CP3</div>
+ </div>
+
+ <div class="r" style="grid-template-columns:116px 361px 319px">
+  <div class="c b" style="justify-content:flex-start;padding-left:3px">No. Pekerjaan *</div>
+  <div class="c"><input name="nopekerjaan" aria-label="No. Pekerjaan"></div>
+  <div class="c note">* Diisi oleh Admin Engineering</div>
+ </div>
+
+ <!-- REQUEST -->
+ <div class="c bar" style="display:flex">REQUEST</div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Tanggal</div><div class="c"><input type="date" name="tanggal" id="tanggal"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Waktu</div><div class="c"><input type="time" name="waktu" id="waktu"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr 116px 1fr"><div class="c l">Line</div><div class="c"><input name="line"></div><div class="c l">Product</div><div class="c"><input name="product"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Mesin</div><div class="c"><input name="mesin"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Nomor Mesin</div><div class="c"><input name="nomesin"></div></div>
+ <div class="c top" style="height:134px;align-items:stretch"><span class="ul">Deskripsi Trouble &amp; Kronologi :</span><textarea name="deskripsi"></textarea></div>
+
+ <div class="r" style="grid-template-columns:61px 158px 51px 153px 373px;grid-template-rows:22px 66px 22px 22px">
+  <div class="c bar" style="grid-column:1/3;font-weight:400">Pemohon</div>
+  <div class="c bar" style="grid-column:3/5;font-weight:400">Atasan Pemohon</div>
+  <div class="c top" style="grid-column:5;grid-row:1/5"><span class="ul">Catatan :</span><textarea name="catatan1" style="width:100%"></textarea></div>
+  <div class="c" style="grid-column:1/3"></div><div class="c" style="grid-column:3/5"></div>
+  <div class="c l">Nama</div><div class="c"><input name="nama_pemohon"></div><div class="c l">Nama</div><div class="c"><input name="nama_atasan_pemohon"></div>
+  <div class="c l">Posisi</div><div class="c"><input name="posisi_pemohon"></div><div class="c l">Posisi</div><div class="c"><input name="posisi_atasan_pemohon"></div>
+ </div>
+
+ <!-- RESPONS -->
+ <div class="c bar" style="display:flex">RESPONS</div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Mulai Tanggal</div><div class="c"><input type="date" name="mulai_tgl" id="mtgl"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Mulai Waktu</div><div class="c"><input type="time" name="mulai_wkt" id="mwkt"></div></div>
+ <div class="c top" style="height:44px;align-items:stretch"><span class="ul">Issue :</span><textarea name="issue"></textarea></div>
+ <div class="c top" style="height:66px;align-items:stretch"><span class="ul">Root Cause :</span><textarea name="rootcause"></textarea></div>
+ <div class="c top" style="height:67px;align-items:stretch"><span class="ul">Action :</span><textarea name="action"></textarea></div>
+
+ <div class="c top" style="height:20px;justify-content:center"><span class="ul">Sparepart &amp; Material :</span></div>
+ <div class="r" style="grid-template-columns:40px 232px 153px 53px 158px 160px;grid-auto-rows:22px">
+  <div class="c" style="justify-content:flex-start;padding-left:3px">No</div><div class="c">Item</div><div class="c">Spesifikasi</div><div class="c">Qty</div><div class="c">Nomor Part</div><div class="c">Keterangan</div>
+ </div>
+ <div id="parts"></div>
+
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Selesai Tanggal</div><div class="c"><input type="date" name="selesai_tgl"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Selesai Waktu</div><div class="c"><input type="time" name="selesai_wkt"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Close Tanggal</div><div class="c"><input type="date" name="close_tgl"></div></div>
+ <div class="r" style="grid-template-columns:116px 1fr"><div class="c l">Close Waktu</div><div class="c"><input type="time" name="close_wkt"></div></div>
+
+ <div class="r" style="grid-template-columns:61px 158px 51px 153px 373px;grid-template-rows:22px 66px 22px 22px">
+  <div class="c bar" style="grid-column:1/3;font-weight:400">Pelaksana</div>
+  <div class="c bar" style="grid-column:3/5;font-weight:400">Atasan Pelaksana</div>
+  <div class="c top" style="grid-column:5;grid-row:1/5"><span class="ul">Catatan :</span><textarea name="catatan2"></textarea></div>
+  <div class="c" style="grid-column:1/3"></div><div class="c" style="grid-column:3/5"></div>
+  <div class="c l">Nama</div><div class="c"><input name="nama_pelaksana"></div><div class="c l">Nama</div><div class="c"><input name="nama_atasan_pelaksana"></div>
+  <div class="c l">Posisi</div><div class="c"><input name="posisi_pelaksana"></div><div class="c l">Posisi</div><div class="c"><input name="posisi_atasan_pelaksana"></div>
+ </div>
+
+</div>
+</div>
+
+<script>
+// baris sparepart 1-5
+const parts=document.getElementById('parts');
+for(let i=1;i<=5;i++){
+ parts.insertAdjacentHTML('beforeend',
+ `<div class="r" style="grid-template-columns:40px 232px 153px 53px 158px 160px;grid-auto-rows:22px">
+  <div class="c" style="justify-content:flex-start;padding-left:3px">${i}</div>
+  <div class="c"><input name="item${i}"></div><div class="c"><input name="spek${i}"></div>
+  <div class="c"><input name="qty${i}" style="text-align:center"></div>
+  <div class="c"><input name="part${i}"></div><div class="c"><input name="ket${i}"></div></div>`);
+}
+// skala otomatis di layar kecil
+function fit(){const s=document.getElementById('sheet');s.style.zoom=Math.min(1,(innerWidth-12)/796)}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

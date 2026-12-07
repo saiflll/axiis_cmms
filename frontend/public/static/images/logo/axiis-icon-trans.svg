@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg9"
+   sodipodi:docname="AXIIS_app_icon_Trans.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview9"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.82439831"
+     inkscape:cx="25.473124"
+     inkscape:cy="257.76375"
+     inkscape:window-width="1920"
+     inkscape:window-height="1024"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg9" />
+  <defs
+     id="defs4">
+    <linearGradient
+       id="linearGradient11"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#ff2c6d;stop-opacity:1;"
+         offset="0"
+         id="stop11" />
+      <stop
+         style="stop-color:#ff2c6d;stop-opacity:0;"
+         offset="1"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="bg"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#14253A"
+         id="stop1"
+         style="stop-color:#20222e;stop-opacity:1;" />
+      <stop
+         offset="1"
+         stop-color="#081421"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="blue"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#B5D0EB"
+         id="stop3"
+         style="stop-color:#ff5774;stop-opacity:1;" />
+      <stop
+         offset="1"
+         stop-color="#3C8DDE"
+         id="stop4"
+         style="stop-color:#1b6cff;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient11"
+       id="linearGradient12"
+       x1="75.906975"
+       y1="580.1826"
+       x2="303.81584"
+       y2="580.1826"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <path
+     d="M95 367 L256 78 L417 367 L348 367 L256 203 L164 367 Z"
+     fill="#F4F7FB"
+     id="path4"
+     style="fill:#ff2c6d;fill-opacity:1" />
+  <path
+     d="M256 78 L417 367 L348 367 L256 203 Z"
+     fill="url(#blue)"
+     id="path5" />
+  <path
+     style="fill:#ff2c6d;fill-opacity:1;stroke:none;stroke-width:5.2;stroke-dasharray:none;stroke-opacity:1"
+     d="m 98.429007,364.90124 c 52.366253,0.95993 131.822313,23.44978 175.901843,-99.25889"
+     id="path9-6"
+     sodipodi:nodetypes="cc" />
+  <path
+     style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+     d="m 285.47662,310.26591 v 77.83303 -40.24927 h -39.44961 79.43234"
+     id="path11" />
+  <ellipse
+     style="fill:#ff2c6d;fill-opacity:1;stroke:#ffffff;stroke-width:2.85007;stroke-dasharray:none;stroke-opacity:1"
+     id="path10"
+     cx="285.52637"
+     cy="347.72021"
+     rx="12.79705"
+     ry="12.16883" />
+  <text
+     xml:space="preserve"
+     style="font-size:110.023px;writing-mode:lr-tb;direction:ltr;fill:#515151;fill-opacity:1;stroke:#000000;stroke-width:1.06355;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.877248"
+     x="96.173004"
+     y="537.9104"
+     id="text11"
+     transform="scale(1.1571163,0.86421733)"><tspan
+       sodipodi:role="line"
+       id="tspan11"
+       x="96.173004"
+       y="537.9104"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Padauk;-inkscape-font-specification:Padauk;fill:#515151;fill-opacity:1;stroke:#000000;stroke-width:1.06355;stroke-dasharray:none;stroke-opacity:0.877248">AXIIS</tspan></text>
+</svg>
