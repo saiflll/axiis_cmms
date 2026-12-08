@@ -145,26 +145,69 @@ func (h *Handler) importRows(c *fiber.Ctx, t importTarget, rows []rowData) error
 	})
 }
 
-// importSimple membaca CSV (multipart) lalu menyisipkan kolom name/description.
+// importSimple membaca CSV (multipart) lalu menyisipkan kolom sesuai header CSV.
 func (h *Handler) importSimple(c *fiber.Ctx, t importTarget) error {
 	csvRows, err := readCSV(c)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"message": err.Error()})
 	}
+	if len(csvRows) == 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"message": "file csv kosong"})
+	}
+
+	// Deteksi header baris pertama
+	headerMap := make(map[string]int)
+	headerRow := csvRows[0]
+	for idx, colName := range headerRow {
+		clean := strings.ToLower(strings.TrimSpace(colName))
+		headerMap[clean] = idx
+	}
+
+	getColVal := func(row []string, keys ...string) string {
+		for _, k := range keys {
+			if idx, ok := headerMap[strings.ToLower(k)]; ok && idx < len(row) {
+				return strings.TrimSpace(row[idx])
+			}
+		}
+		return ""
+	}
+
 	rows := []rowData{}
-	for i, row := range csvRows {
-		if i == 0 || len(row) == 0 || strings.TrimSpace(row[0]) == "" {
-			continue // lewati header/baris kosong
+	for i := 1; i < len(csvRows); i++ {
+		row := csvRows[i]
+		if len(row) == 0 {
+			continue
 		}
-		d := rowData{Name: strings.TrimSpace(row[0])}
-		if len(row) > 1 {
-			d.Desc = row[1]
+		
+		name := getColVal(row, t.NameCol, "name", "title")
+		if name == "" && len(row) > 0 {
+			name = strings.TrimSpace(row[0]) // fallback kolom pertama jika header tidak match
 		}
-		if len(row) > 2 {
-			d.Unit = row[2]
+		if name == "" {
+			continue
 		}
+
+		d := rowData{
+			Name: name,
+			Desc: getColVal(row, "description", "desc", "keterangan"),
+			Unit: getColVal(row, "unit", "satuan"),
+		}
+
+		if costStr := getColVal(row, "cost", "harga", "price"); costStr != "" {
+			var costVal float64
+			_, _ = fmt.Sscanf(costStr, "%f", &costVal)
+			d.Cost = costVal
+		}
+
+		if qtyStr := getColVal(row, "quantity", "qty", "jumlah", "stok"); qtyStr != "" {
+			var qtyVal float64
+			_, _ = fmt.Sscanf(qtyStr, "%f", &qtyVal)
+			d.Qty = qtyVal
+		}
+
 		rows = append(rows, d)
 	}
+
 	return h.importRows(c, t, rows)
 }
 

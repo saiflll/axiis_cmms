@@ -118,12 +118,12 @@ func (h *Handler) exportPartTransactions(c *fiber.Ctx) error {
 func (h *Handler) downloadTemplate(c *fiber.Ctx) error {
 	entity := strings.ToUpper(c.Query("importEntity"))
 	headers := map[string][]string{
-		"WORK_ORDER":             {"id", "title", "description", "dueDate", "completedOn", "status", "estimatedDuration", "priority", "category"},
-		"ASSET":                  {"id", "name", "description", "barcode", "status", "locationName", "category"},
-		"LOCATION":               {"id", "name", "description", "address"},
-		"PART":                   {"id", "name", "description", "barcode", "cost", "quantity"},
-		"METER":                  {"id", "name", "description", "unit"},
-		"PREVENTIVE_MAINTENANCE": {"id", "name", "description"},
+		"WORK_ORDER":             {"title", "description", "dueDate", "priority", "category"},
+		"ASSET":                  {"name", "description", "barcode", "status", "locationName", "category"},
+		"LOCATION":               {"name", "description", "address"},
+		"PART":                   {"name", "description", "barcode", "cost", "quantity"},
+		"METER":                  {"name", "description", "unit"},
+		"PREVENTIVE_MAINTENANCE": {"name", "description"},
 	}
 	cols, ok := headers[entity]
 	if !ok {
