@@ -742,8 +742,9 @@ func (h *Handler) search(c *fiber.Ctx) error {
 	}
 	if req.DateTo != "" {
 		if d, err := time.Parse("2006-01-02", req.DateTo); err == nil {
-			where = append(where, "created_at < $"+strconv.Itoa(len(args)+1)+" + INTERVAL '1 day'")
-			args = append(args, d)
+			endOfDay := d.Add(24 * time.Hour)
+			where = append(where, "created_at < $"+strconv.Itoa(len(args)+1))
+			args = append(args, endOfDay)
 		}
 	}
 	if q := strings.TrimSpace(req.Query); q != "" {

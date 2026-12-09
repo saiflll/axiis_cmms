@@ -144,6 +144,8 @@ type SearchRequest struct {
 		Operation string        `json:"operation"`
 		Value     interface{}   `json:"value"`
 		Values    []interface{} `json:"values"`
+		EnumName  string        `json:"enumName"`
+		JoinType  string        `json:"joinType"`
 	} `json:"filterFields"`
 }
 
@@ -203,6 +205,53 @@ func (h *Handler) search(c *fiber.Ctx) error {
 			" OR bar_code ILIKE $"+itoa(len(args)+1)+
 			" OR nfc_id ILIKE $"+itoa(len(args)+1)+")")
 		args = append(args, q)
+	}
+
+	// Filter date fields dari filterFields (createdAt, updatedAt)
+	dateFields := []string{"createdAt", "updatedAt"}
+	for _, field := range dateFields {
+		var geVal, leVal *time.Time
+		for _, ff := range req.FilterFields {
+			if ff.Field == field && ff.EnumName == "JS_DATE" {
+				if ff.Operation == "ge" && ff.Value != nil {
+					if t, ok := ff.Value.(string); ok {
+						if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+							geVal = &parsed
+						} else if parsed, err := time.Parse("2006-01-02", t); err == nil {
+							geVal = &parsed
+						}
+					} else if t, ok := ff.Value.(time.Time); ok {
+						geVal = &t
+					}
+				}
+				if ff.Operation == "le" && ff.Value != nil {
+					if t, ok := ff.Value.(string); ok {
+						if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+							leVal = &parsed
+						} else if parsed, err := time.Parse("2006-01-02", t); err == nil {
+							endOfDay := parsed.Add(24 * time.Hour)
+							leVal = &endOfDay
+						}
+					} else if t, ok := ff.Value.(time.Time); ok {
+						endOfDay := t.Add(24 * time.Hour)
+						leVal = &endOfDay
+					}
+				}
+			}
+		}
+		colMap := map[string]string{
+			"createdAt": "created_at",
+			"updatedAt": "updated_at",
+		}
+		col := colMap[field]
+		if geVal != nil {
+			where = append(where, col+" >= $"+itoa(len(args)+1))
+			args = append(args, *geVal)
+		}
+		if leVal != nil {
+			where = append(where, col+" < $"+itoa(len(args)+1))
+			args = append(args, *leVal)
+		}
 	}
 
 	query := `SELECT ` + assetColumns + ` FROM asset` + buildWhere(where) +

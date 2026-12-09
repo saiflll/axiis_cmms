@@ -26,6 +26,7 @@ import type { ApexOptions } from 'apexcharts';
 import PersonOutlineTwoToneIcon from '@mui/icons-material/PersonOutlineTwoTone';
 import BusinessTwoToneIcon from '@mui/icons-material/BusinessTwoTone';
 import SwitchLeftTwoToneIcon from '@mui/icons-material/SwitchLeftTwoTone';
+import InfoTwoToneIcon from '@mui/icons-material/InfoTwoTone';
 
 const DotLegend = styled('span')(
   ({ theme }) => `
@@ -368,6 +369,28 @@ function HeaderUserbox() {
               </Box>
             </MenuItem>
           )}
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              navigate('/app/account/about');
+            }}
+          >
+            <ListItemIcon>
+              <InfoTwoToneIcon />
+            </ListItemIcon>
+            <ListItemText
+              primaryTypographyProps={{
+                variant: 'h5'
+              }}
+              primary={t('about')}
+            />
+            <ChevronRightTwoToneIcon
+              sx={{
+                color: `${theme.colors.alpha.black[30]}`,
+                opacity: 0.8
+              }}
+            />
+          </MenuItem>
         </MenuListWrapperPrimary>
         <Divider />
         {/*<Box m={1}>*/}

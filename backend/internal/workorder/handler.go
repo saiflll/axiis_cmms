@@ -79,6 +79,8 @@ type FilterField struct {
 	Operation string        `json:"operation"`
 	Value     interface{}   `json:"value"`
 	Values    []interface{} `json:"values"`
+	EnumName  string        `json:"enumName"`
+	JoinType  string        `json:"joinType"`
 }
 
 // SearchRequest meniru body POST /work-orders/search dengan filter & sort lengkap.
@@ -295,6 +297,60 @@ func (h *Handler) search(c *fiber.Ctx) error {
 		n++
 	}
 
+	// Filter date fields dari filterFields (createdAt, updatedAt, dueDate, completedOn)
+	dateFields := []string{"createdAt", "updatedAt", "dueDate", "completedOn"}
+	for _, field := range dateFields {
+		var geVal, leVal *time.Time
+		for _, ff := range req.FilterFields {
+			if ff.Field == field && ff.EnumName == "JS_DATE" {
+				if ff.Operation == "ge" && ff.Value != nil {
+					if t, ok := ff.Value.(string); ok {
+						if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+							geVal = &parsed
+						} else if parsed, err := time.Parse("2006-01-02", t); err == nil {
+							geVal = &parsed
+						}
+					} else if t, ok := ff.Value.(time.Time); ok {
+						geVal = &t
+					}
+				}
+				if ff.Operation == "le" && ff.Value != nil {
+					if t, ok := ff.Value.(string); ok {
+						if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+							leVal = &parsed
+						} else if parsed, err := time.Parse("2006-01-02", t); err == nil {
+							// Add 1 day to include the end date
+							endOfDay := parsed.Add(24 * time.Hour)
+							leVal = &endOfDay
+						}
+					} else if t, ok := ff.Value.(time.Time); ok {
+						endOfDay := t.Add(24 * time.Hour)
+						leVal = &endOfDay
+					}
+				}
+			}
+		}
+		colMap := map[string]string{
+			"createdAt":   "created_at",
+			"updatedAt":   "updated_at",
+			"dueDate":     "due_date",
+			"completedOn": "completed_on",
+		}
+		col := colMap[field]
+		if geVal != nil {
+			query += ` AND ` + col + ` >= $` + itoa(n)
+			countQuery += ` AND ` + col + ` >= $` + itoa(n)
+			args = append(args, *geVal)
+			n++
+		}
+		if leVal != nil {
+			query += ` AND ` + col + ` < $` + itoa(n)
+			countQuery += ` AND ` + col + ` < $` + itoa(n)
+			args = append(args, *leVal)
+			n++
+		}
+	}
+
 	// Hitung total untuk paginasi (menggunakan copy args sebelum LIMIT/OFFSET)
 	var total int64
 	_ = h.db.QueryRow(context.Background(), countQuery, args...).Scan(&total)
@@ -490,6 +546,57 @@ func (h *Handler) events(c *fiber.Ctx) error {
 		query += clause
 		args = append(args, "%"+qStr+"%")
 		n++
+	}
+
+	// Filter date fields dari filterFields (createdAt, updatedAt, dueDate, completedOn)
+	dateFields := []string{"createdAt", "updatedAt", "dueDate", "completedOn"}
+	for _, field := range dateFields {
+		var geVal, leVal *time.Time
+		for _, ff := range req.FilterFields {
+			if ff.Field == field && ff.EnumName == "JS_DATE" {
+				if ff.Operation == "ge" && ff.Value != nil {
+					if t, ok := ff.Value.(string); ok {
+						if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+							geVal = &parsed
+						} else if parsed, err := time.Parse("2006-01-02", t); err == nil {
+							geVal = &parsed
+						}
+					} else if t, ok := ff.Value.(time.Time); ok {
+						geVal = &t
+					}
+				}
+				if ff.Operation == "le" && ff.Value != nil {
+					if t, ok := ff.Value.(string); ok {
+						if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+							leVal = &parsed
+						} else if parsed, err := time.Parse("2006-01-02", t); err == nil {
+							endOfDay := parsed.Add(24 * time.Hour)
+							leVal = &endOfDay
+						}
+					} else if t, ok := ff.Value.(time.Time); ok {
+						endOfDay := t.Add(24 * time.Hour)
+						leVal = &endOfDay
+					}
+				}
+			}
+		}
+		colMap := map[string]string{
+			"createdAt":   "created_at",
+			"updatedAt":   "updated_at",
+			"dueDate":     "due_date",
+			"completedOn": "completed_on",
+		}
+		col := colMap[field]
+		if geVal != nil {
+			query += ` AND ` + col + ` >= $` + itoa(n)
+			args = append(args, *geVal)
+			n++
+		}
+		if leVal != nil {
+			query += ` AND ` + col + ` < $` + itoa(n)
+			args = append(args, *leVal)
+			n++
+		}
 	}
 
 	query += ` ORDER BY COALESCE(due_date, estimated_start_date, created_at) ASC LIMIT 250`

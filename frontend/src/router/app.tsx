@@ -114,6 +114,7 @@ const UserProfile = Loader(lazy(() => import('../content/own/UserProfile')));
 const CompanyProfile = Loader(
   lazy(() => import('../content/own/CompanyProfile'))
 );
+const About = Loader(lazy(() => import('../content/own/About')));
 const WorkOrderCategories = Loader(
   lazy(() => import('../content/own/Categories/WorkOrder'))
 );
@@ -270,6 +271,10 @@ const appRoutes = [
       {
         path: 'company-profile',
         element: <CompanyProfile />
+      },
+      {
+        path: 'about',
+        element: <About />
       }
     ]
   },

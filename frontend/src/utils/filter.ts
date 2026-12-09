@@ -1,6 +1,6 @@
 import { FilterField, SearchOperator } from 'src/models/owns/page';
 
-export type FilterFieldType = 'simple' | 'array' | 'date' | 'dateLessThan';
+export type FilterFieldType = 'simple' | 'array' | 'date' | 'dateRange' | 'dateLessThan';
 
 export const getLabelAndValue = <T extends { id: number }>(
   filterFields: FilterField[],
@@ -90,7 +90,7 @@ export const filterSingleField = (
       value: '',
       values: ids
     });
-  } else if (type === 'date' && values[accessor]?.every((date) => !!date)) {
+  } else if ((type === 'date' || type === 'dateRange') && values[accessor]?.every((date) => !!date)) {
     const [start, end] = values[accessor];
     filters = [
       ...filters,

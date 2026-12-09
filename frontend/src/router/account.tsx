@@ -16,17 +16,10 @@ const AccountDeleted = Loader(
   lazy(() => import('../content/pages/Account/Deleted'))
 );
 
-const LoginCover = Loader(
-  lazy(() => import('../content/pages/Auth/Login/Cover'))
+const AuthUnified = Loader(
+  lazy(() => import('../content/pages/Auth/AuthUnified'))
 );
 
-const RegisterCover = Loader(
-  lazy(() => import('../content/pages/Auth/Register/Cover'))
-);
-
-const RecoverPassword = Loader(
-  lazy(() => import('../content/pages/Auth/RecoverPassword'))
-);
 const VerifyEmail = Loader(
   lazy(() => import('../content/pages/Auth/VerifyEmail'))
 );
@@ -43,13 +36,17 @@ const accountRoutes = [
     path: 'login',
     element: (
       <Guest>
-        <LoginCover />
+        <AuthUnified />
       </Guest>
     )
   },
   {
     path: 'recover-password',
-    element: <RecoverPassword />
+    element: (
+      <Guest>
+        <AuthUnified />
+      </Guest>
+    )
   },
   {
     path: 'verify',
@@ -59,7 +56,7 @@ const accountRoutes = [
     path: 'register',
     element: (
       <Guest>
-        <RegisterCover />
+        <AuthUnified />
       </Guest>
     )
   }
